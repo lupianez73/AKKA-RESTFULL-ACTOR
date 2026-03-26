@@ -1,0 +1,22 @@
+db {
+  host = "your-mongo-host:port"
+  port = 27017
+  name = "your-db-name"
+  user = "your-db-user"
+  password = "your-db-password"
+}
+
+googleSearch {
+  key = "key=YOUR_GOOGLE_API_KEY"
+  cx = "cx=YOUR_CUSTOM_SEARCH_CX_ID"
+}
+
+paths {
+  uploadPath = "/path/to/uploads"
+}
+
+app {
+  auth {
+    secretKey = "your-jwt-secret-key"
+  }
+}

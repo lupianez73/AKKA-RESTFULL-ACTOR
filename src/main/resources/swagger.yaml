@@ -1,0 +1,114 @@
+openapi: 3.0.3
+info:
+  title: Fotones API
+  description: |
+    Image search and composition service. Searches for images via Google Custom Search,
+    downloads them, and composites them into a single foton saved as `<uuid>-foton.jpg`.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:9099
+    description: Local development server
+
+paths:
+  /v1/upload:
+    get:
+      summary: Health check
+      description: Returns an empty 200 to confirm the endpoint is reachable.
+      responses:
+        '200':
+          description: OK
+
+    post:
+      summary: Create a foton
+      description: |
+        Accepts a search query, fetches matching images via Google Custom Search (or mock),
+        downloads them, and composes them into a single image saved as `<uuid>-foton.jpg`
+        in the configured upload path. Processing is asynchronous — the response returns
+        immediately while composition happens in the background.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FotonRequest'
+            examples:
+              basic:
+                summary: Basic search
+                value:
+                  q: finding nemo
+                  num: 5
+              withSize:
+                summary: With image size filter
+                value:
+                  q: finding nemo
+                  num: 10
+                  size: large
+      responses:
+        '200':
+          description: Processing started
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: images are being processed
+        '400':
+          description: Invalid request body
+        '401':
+          description: Missing or invalid bearer token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                expired:
+                  value:
+                    status: error
+                    message: Token has expired or is no longer valid.
+                invalid:
+                  value:
+                    status: error
+                    message: Token is not Valid.
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token obtained from the auth service.
+
+  schemas:
+    FotonRequest:
+      type: object
+      required:
+        - q
+        - num
+      properties:
+        q:
+          type: string
+          description: Search query term.
+          example: finding nemo
+        num:
+          type: integer
+          description: Number of images to retrieve (1–10).
+          minimum: 1
+          maximum: 10
+          example: 5
+        size:
+          type: string
+          description: Image size filter passed to Google Custom Search.
+          enum: [huge, icon, large, medium, small, xlarge, xxlarge]
+          example: large
+
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: error
+        message:
+          type: string
+          example: Token is not Valid.

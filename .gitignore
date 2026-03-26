@@ -1,0 +1,8 @@
+target
+project
+.idea
+*/**/.DS_Store
+src/main/resources/local.conf
+.vscode
+.metals
+.DS_Store

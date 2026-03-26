@@ -1,0 +1,12 @@
+{
+  "name": "akka-restfull-actor",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "JAVA_HOME=$(/usr/libexec/java_home -v 1.8) sbt ~reStart",
+    "prod": "JAVA_HOME=$(/usr/libexec/java_home -v 1.8) sbt run",
+    "start": "JAVA_HOME=$(/usr/libexec/java_home -v 1.8) sbt run",
+    "stop": "JAVA_HOME=$(/usr/libexec/java_home -v 1.8) sbt reStop",
+    "compile": "JAVA_HOME=$(/usr/libexec/java_home -v 1.8) sbt compile",
+    "kill": "JAVA_HOME=$(/usr/libexec/java_home -v 1.8) sbt reStop; killall -9 java"
+  }
+}
